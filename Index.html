@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PAC - Colonia Avellaneda: Participación Activa Ciudadana</title>
+    <!-- Carga de Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carga de Lucide Icons (Iconos modernos) -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- En un entorno de producción, aquí se enlazaría el CSS externo: -->
+    <!-- <link rel="stylesheet" href="styles.css"> -->
+    <style>
+        /* Definición de la fuente Inter para todo el cuerpo */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F4F7F6; /* pac-bg */
+            color: #212529; /* pac-text */
+        }
+    </style>
+
+    <!-- Configuración de Colores Personalizados de PAC en Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'pac-primary': '#0D3B66', /* Azul Oscuro (Confianza) */
+                        'pac-secondary': '#20C997', /* Verde/Turquesa (Acción) */
+                        'pac-bg': '#F4F7F6', /* Fondo Suave */
+                        'pac-text': '#212529', /* Texto Principal */
+                    },
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen antialiased">
+
+    <!-- BARRA DE NAVEGACIÓN (HEADER) -->
+    <!-- Se mantiene el sticky header para todas las páginas -->
+    <header class="bg-pac-primary shadow-lg sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- LOGO/BRANDING (PAC) -->
+                <a href="index.html" class="flex-shrink-0 text-white flex items-center space-x-2">
+                    <!-- SVG Simple del Logo Lupa/PAC -->
+                    <svg class="h-8 w-8 text-pac-secondary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
+                        <path d="M21 21L16.65 16.65" stroke-width="2"></path>
+                        <polygon points="11 8 8 13 14 13 11 8" fill="#0D3B66" stroke="none"></polygon>
+                    </svg>
+                    <span class="text-xl font-bold tracking-tight">PAC</span>
+                    <span class="text-sm font-light text-gray-300 ml-1 hidden sm:inline-block">Colonia Avellaneda</span>
+                </a>
+
+                <!-- Menú de Navegación (Desktop) -->
+                <nav class="hidden md:flex space-x-6 text-white text-sm font-medium">
+                    <a href="index.html#inicio" class="hover:text-pac-secondary transition duration-150">Inicio</a>
+                    <a href="index.html#analisis" class="hover:text-pac-secondary transition duration-150">Análisis</a>
+                    <a href="index.html#quienes-somos" class="hover:text-pac-secondary transition duration-150">¿Quiénes Somos?</a>
+                    <a href="index.html#contacto" class="hover:text-pac-secondary transition duration-150">Contacto</a>
+                </nav>
+
+                <!-- Botón de Menú Móvil (Hamburguesa) -->
+                <button id="mobile-menu-button" class="md:hidden p-2 rounded-md text-white hover:text-pac-secondary transition duration-150">
+                    <i data-lucide="menu" class="w-6 h-6"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Menú Móvil Desplegable -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pac-primary">
+            <div class="px-2 pt-2 pb-3 space-y-1 text-white font-medium">
+                <a href="index.html#inicio" class="block rounded-md p-2 hover:bg-pac-secondary/20">Inicio</a>
+                <a href="index.html#analisis" class="block rounded-md p-2 hover:bg-pac-secondary/20">Análisis</a>
+                <a href="index.html#quienes-somos" class="block rounded-md p-2 hover:bg-pac-secondary/20">¿Quiénes Somos?</a>
+                <a href="index.html#contacto" class="block rounded-md p-2 hover:bg-pac-secondary/20">Contacto</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- SECCIÓN INICIO/HERO -->
+    <main class="max-w-7xl mx-auto p-4 sm:p-6 lg:p-8">
+        <section id="inicio" class="py-16 md:py-24 text-center">
+            <!-- NUEVO H1 con referencia a Colonia Avellaneda -->
+            <h1 class="text-5xl md:text-7xl font-extrabold text-pac-primary mb-4 leading-tight">
+                <span class="text-3xl md:text-5xl font-extrabold text-pac-secondary block mb-2">PAC en Colonia Avellaneda</span>
+                Participación Activa Ciudadana
+            </h1>
+            <p class="text-xl md:text-2xl text-pac-text mb-8 max-w-3xl mx-auto font-light">
+                Entender para participar. Participar para cambiar.
+            </p>
+            <div class="max-w-2xl mx-auto">
+                <p class="text-lg mb-8 text-gray-600">
+                    PAC es la herramienta que **traduce la burocracia en conocimiento** para los vecinos de Colonia Avellaneda. Desglosamos ordenanzas municipales, presupuestos y documentos públicos para que sepas su impacto y tomes decisiones informadas.
+                </p>
+                <a href="#analisis" class="inline-flex items-center justify-center px-8 py-3 border border-transparent text-base font-semibold rounded-lg shadow-lg text-white bg-pac-secondary hover:bg-pac-primary transition duration-300 transform hover:scale-[1.02] focus:outline-none focus:ring-4 focus:ring-pac-secondary/50">
+                    Ver Últimos Análisis <i data-lucide="arrow-right" class="ml-2 w-5 h-5"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- SECCIÓN DE ÚLTIMOS ANÁLISIS (BLOG LIST) -->
+        <section id="analisis" class="py-12 md:py-16">
+            <h2 class="text-4xl font-bold text-pac-primary mb-10 border-b-4 border-pac-secondary pb-2">
+                Últimos Análisis
+            </h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Tarjeta de Publicación 2 (Presupuesto 2025) -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300 border border-gray-100">
+                    <div class="p-6">
+                        <span class="inline-block bg-pac-secondary text-pac-primary text-xs font-semibold px-3 py-1 rounded-full mb-3">Presupuesto</span>
+                        <h3 class="text-xl font-bold text-pac-primary mb-3">¿A dónde va mi Impuesto? Detalle del Presupuesto 2025</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            Desglosamos el gasto público: qué porcentaje se destina a obras, salarios y servicios esenciales.
+                        </p>
+                        <!-- ENLACE AL NUEVO ARCHIVO DEDICADO -->
+                        <a href="post-presupuesto-2025.html" class="text-pac-secondary hover:text-pac-primary font-semibold flex items-center transition duration-150">
+                            Leer Análisis Completo <i data-lucide="chevron-right" class="ml-1 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Publicación 1 (Ordenanza 94/2014) -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300 border border-gray-100">
+                    <div class="p-6">
+                        <span class="inline-block bg-pac-primary text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">Medio Ambiente</span>
+                        <h3 class="text-xl font-bold text-pac-primary mb-3">La "ley" que prohíbe quemar basura: Ordenanza 94/2014</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            ¿Qué dice realmente esta norma? Analizamos el impacto de la prohibición de incineración de residuos y hojas secas en la zona urbana.
+                        </p>
+                        <!-- ENLACE AL NUEVO ARCHIVO DEDICADO -->
+                        <a href="post-ordenanza-94-2014.html" class="text-pac-secondary hover:text-pac-primary font-semibold flex items-center transition duration-150">
+                            Leer Análisis Completo <i data-lucide="chevron-right" class="ml-1 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Tarjeta de Publicación 3 (Mockup Trámites) -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden hover:shadow-2xl transition duration-300 border border-gray-100">
+                    <div class="p-6">
+                        <span class="inline-block bg-pac-primary text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">Trámites</span>
+                        <h3 class="text-xl font-bold text-pac-primary mb-3">La nueva Tasa de Habilitación Comercial: Guía Rápida</h3>
+                        <p class="text-gray-600 mb-4 text-sm">
+                            Todo lo que los pequeños comerciantes necesitan saber sobre los cambios en las tasas municipales.
+                        </p>
+                        <!-- ENLACE MOCKUP (Aún no creado) -->
+                        <a href="#" class="text-pac-secondary hover:text-pac-primary font-semibold flex items-center transition duration-150">
+                            Leer Análisis Completo <i data-lucide="chevron-right" class="ml-1 w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN ¿QUIÉNES SOMOS? (MISIÓN) -->
+        <section id="quienes-somos" class="py-12 md:py-16 bg-white rounded-xl shadow-xl p-8 mt-12">
+            <h2 class="text-4xl font-bold text-pac-primary mb-6">
+                Nuestra Misión: Transparencia y Acción Local
+            </h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 text-lg text-gray-700">
+                <div>
+                    <p class="mb-4">
+                        PAC nace de la convicción de que una comunidad fuerte se construye sobre la información. Si los documentos públicos no son accesibles o comprensibles, la participación ciudadana es imposible.
+                    </p>
+                    <p class="mb-4 font-semibold text-pac-primary">
+                        Somos vecinos de Colonia Avellaneda que dedicamos tiempo a investigar, simplificar y difundir las decisiones que impactan directamente en nuestra ciudad, con la visión de que este modelo pueda replicarse en otros lugares.
+                    </p>
+                </div>
+                <div>
+                    <ul class="space-y-3">
+                        <li class="flex items-center">
+                            <i data-lucide="search" class="w-6 h-6 mr-3 text-pac-secondary"></i>
+                            Análisis Imparcial y Objetivo.
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="file-text" class="w-6 h-6 mr-3 text-pac-secondary"></i>
+                            Traducción de Lenguaje Legal a Lenguaje Ciudadano.
+                        </li>
+                        <li class="flex items-center">
+                            <i data-lucide="megaphone" class="w-6 h-6 mr-3 text-pac-secondary"></i>
+                            Activación de Mecanismos de Participación.
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+        
+        <!-- SECCIÓN DE SEPARACIÓN VISUAL ENTRE POST Y FOOTER (OPCIONAL) -->
+        <div class="h-px bg-gray-300 my-16"></div> 
+
+    </main>
+
+    <!-- FOOTER (Común a todas las páginas) -->
+    <footer id="contacto" class="bg-pac-primary mt-16 p-8">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 text-white">
+            
+            <!-- Columna 1: PAC y Lema -->
+            <div>
+                <a href="index.html" class="text-2xl font-bold tracking-tight mb-2 flex items-center">
+                    <!-- SVG Simple del Logo Lupa/PAC -->
+                    <svg class="h-8 w-8 text-pac-secondary mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <circle cx="11" cy="11" r="8" stroke-width="2"></circle>
+                        <path d="M21 21L16.65 16.65" stroke-width="2"></path>
+                        <polygon points="11 8 8 13 14 13 11 8" fill="#0D3B66" stroke="none"></polygon>
+                    </svg>
+                    PAC
+                </a>
+                <p class="text-sm text-gray-300 mt-2">Colonia Avellaneda - Participación Activa Ciudadana</p>
+            </div>
+
+            <!-- Columna 2: Contacto -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4 border-b-2 border-pac-secondary/50 pb-1">Contacto</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li class="flex items-center">
+                        <i data-lucide="mail" class="w-4 h-4 mr-2 text-pac-secondary"></i>
+                        Email: contacto@pac.coloniaavellaneda.org (ejemplo)
+                    </li>
+                    <li class="flex items-center">
+                        <!-- LOCALIZACIÓN ESPECÍFICA -->
+                        <i data-lucide="map-pin" class="w-4 h-4 mr-2 text-pac-secondary"></i>
+                        Colonia Avellaneda, Entre Ríos, Argentina
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Columna 3: Navegación Rápida -->
+            <div>
+                <h4 class="text-lg font-semibold mb-4 border-b-2 border-pac-secondary/50 pb-1">Enlaces</h4>
+                <ul class="space-y-2 text-sm text-gray-300">
+                    <li><a href="index.html#analisis" class="hover:text-pac-secondary transition duration-150">Blog de Ordenanzas</a></li>
+                    <li><a href="index.html#quienes-somos" class="hover:text-pac-secondary transition duration-150">Sobre Nosotros</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="text-center text-gray-500 text-xs mt-8 pt-4 border-t border-gray-700">
+            &copy; 2025 PAC - Participación Activa Ciudadana. Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- En un entorno de producción, aquí se enlazaría el JS externo: -->
+    <!-- <script src="main.js"></script> -->
+    <script>
+        // Inicializar los iconos de Lucide
+        lucide.createIcons();
+
+        // Lógica del menú móvil
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', () => {
+                mobileMenu.classList.toggle('hidden');
+            });
+        }
+        
+        // Lógica de Scroll Suave para Anclajes (Sólo dentro de la página index.html)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const targetId = this.getAttribute('href');
+                const targetElement = document.querySelector(targetId);
+                
+                if (targetElement) {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                         mobileMenu.classList.add('hidden');
+                    }
+                    
+                    // Desplazamiento suave (restamos 70px para dejar espacio al header fijo)
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 70, 
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+
+</body>
+</html>
